@@ -13,9 +13,9 @@ const SHAPES = [
   [[1,1,1,1]], [[1,1],[1,1]], [[0,1,0],[1,1,1]],
   [[1,0,0],[1,1,1]], [[0,0,1],[1,1,1]], [[0,1,1],[1,1,0]], [[1,1,0],[0,1,1]]
 ];
-let board=freshBoard(), current, next, score=0, lines=0, level=1, running=false, paused=false, over=false, last=0, dropTimer=0;
 let bag=[];
 const freshBoard = () => Array.from({length:ROWS}, () => Array(COLS).fill(0));
+let board=freshBoard(), current, next, score=0, lines=0, level=1, running=false, paused=false, over=false, last=0, dropTimer=0;
 function refillBag() { bag = [...Array(7).keys()].sort(() => Math.random() - .5); }
 function randomPiece() { if (!bag.length) refillBag(); const type=bag.pop(); return {type, shape:SHAPES[type].map(r=>[...r]), x:Math.floor((COLS-SHAPES[type][0].length)/2), y:0}; }
 function reset() { board=freshBoard(); score=0; lines=0; level=1; bag=[]; current=randomPiece(); next=randomPiece(); running=true; paused=false; over=false; dropTimer=0; last=performance.now(); statusEl.textContent='RUNNING'; startBtn.textContent='RESTART'; updateStats(); draw(); }
