@@ -1,4 +1,4 @@
-# TETRIS // lanweike arcade
+# TETRIS-俄罗斯方块
 
 黑绿色科技风的网页版俄罗斯方块，使用原生 HTML、CSS 和 JavaScript 制作。
 

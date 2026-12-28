@@ -13,7 +13,7 @@ const SHAPES = [
   [[1,1,1,1]], [[1,1],[1,1]], [[0,1,0],[1,1,1]],
   [[1,0,0],[1,1,1]], [[0,0,1],[1,1,1]], [[0,1,1],[1,1,0]], [[1,1,0],[0,1,1]]
 ];
-let board, current, next, score=0, lines=0, level=1, running=false, paused=false, over=false, last=0, dropTimer=0;
+let board=freshBoard(), current, next, score=0, lines=0, level=1, running=false, paused=false, over=false, last=0, dropTimer=0;
 let bag=[];
 const freshBoard = () => Array.from({length:ROWS}, () => Array(COLS).fill(0));
 function refillBag() { bag = [...Array(7).keys()].sort(() => Math.random() - .5); }
@@ -34,4 +34,4 @@ function cellScaled(c,x,y,color) { const s=24;c.fillStyle=color;c.fillRect(x*s+1
 function loop(t=0) { const dt=t-last;last=t;if(running&&!paused&&!over){dropTimer+=dt;if(dropTimer>Math.max(90,700-(level-1)*55)){if(!move(0,1))lock();dropTimer=0;updateStats();}}draw();requestAnimationFrame(loop); }
 document.addEventListener('keydown',e=>{ if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp',' ','Space'].includes(e.key)) e.preventDefault(); if(e.key.toLowerCase()==='p'&&running&&!over){paused=!paused;statusEl.textContent=paused?'PAUSED':'RUNNING';return;} if(e.key.toLowerCase()==='r'){reset();return;} if(e.key==='ArrowLeft')move(-1,0);else if(e.key==='ArrowRight')move(1,0);else if(e.key==='ArrowDown'){if(move(0,1))score++;}else if(e.key==='ArrowUp')turn();else if(e.key===' '||e.code==='Space')hardDrop();updateStats();});
 document.querySelectorAll('[data-key]').forEach(btn=>btn.addEventListener('click',()=>{const k=btn.dataset.key;if(k==='ArrowLeft')move(-1,0);else if(k==='ArrowRight')move(1,0);else if(k==='ArrowDown')move(0,1);else if(k==='ArrowUp')turn();else if(k==='Space')hardDrop();}));
-startBtn.addEventListener('click',reset); document.querySelector('#high').textContent=String(Number(localStorage.tetrisHigh||0)).padStart(6,'0'); draw(); requestAnimationFrame(loop);
+startBtn.addEventListener('click',reset); current=randomPiece(); next=randomPiece(); document.querySelector('#high').textContent=String(Number(localStorage.tetrisHigh||0)).padStart(6,'0'); draw(); requestAnimationFrame(loop);
