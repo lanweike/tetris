@@ -7,7 +7,8 @@ header,footer,.screen-title { display:flex; align-items:center; justify-content:
 header { border-bottom:1px solid var(--line); padding:0 0 15px; } .signal { width:8px; height:8px; margin-right:-5px; border-radius:50%; background:var(--green); box-shadow:0 0 14px var(--green); } .online { color:var(--green); }
 .layout { display:grid; grid-template-columns:minmax(280px,300px) 1fr; gap:26px; justify-content:center; padding:25px 20px; }
 .screen-wrap { width:300px; } .screen-title { padding-bottom:10px; color:var(--green); font-size:14px; } #status { font-size:10px; color:var(--dim); }
-#board { display:block; width:300px; height:600px; border:1px solid var(--line); background:#030806; box-shadow:0 0 25px var(--glow); }
+#board { display:block; width:300px; height:600px; border:1px solid var(--line); background:#030806; box-shadow:0 0 25px var(--glow); cursor:grab; touch-action:none; }
+#board:active { cursor:grabbing; }
 .panel { display:flex; flex-direction:column; gap:12px; min-width:190px; } .stat { display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--line); color:var(--dim); font-size:11px; } .stat strong { color:var(--green); font-size:18px; letter-spacing:.08em; }
 .next-label { margin-top:15px; color:var(--dim); font-size:11px; letter-spacing:.14em; } #next { border:1px solid var(--line); background:#030806; }
 .help { margin-top:14px; color:#8cbaa0; font-size:11px; line-height:1.6; } .help p { margin:6px 0; } kbd { padding:3px 5px; border:1px solid #27734d; color:var(--green); background:#0b2116; }
